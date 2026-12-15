@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block body %}
+<h1>AI investigation</h1>
+<p class="lead">This step is manual. Check the excerpt for secrets or personal data before pasting it anywhere.</p>
+<section class="panel"><h2>1. Copy the prompt into ChatGPT</h2>
+<textarea class="form-control mono" id="prompt" rows="12" readonly>{{ item.prompt }}</textarea>
+<button class="btn btn-go" id="copy">Copy investigation prompt</button>
+<a class="btn btn-outline-light btn-go-2" href="https://chatgpt.com" target="_blank" rel="noopener">Open ChatGPT</a></section>
+<form class="panel" method="post"><h2>2. Paste ChatGPT's response</h2>
+<textarea class="form-control mono" name="response" rows="10" required></textarea>
+<button class="btn btn-go">Analyze AI response</button></form>
+{% endblock %}
+{% block js %}<script>
+const btn = document.getElementById('copy'), box = document.getElementById('prompt');
+btn.onclick = async () => {
+  try { await navigator.clipboard.writeText(box.value); btn.textContent = 'Prompt copied'; }
+  catch { box.select(); btn.textContent = document.execCommand('copy') ? 'Prompt copied' : 'Press Ctrl+C to copy'; }
+};
+</script>{% endblock %}

@@ -1,0 +1,7 @@
+2026-12-14 10:00:00 INFO API server listening on port 8080
+2026-12-14 10:01:00 INFO Deployed version 2.4.1
+2026-12-14 10:02:00 ERROR GET /users returned 500
+2026-12-14 10:03:00 ERROR KeyError: 'user_id' in handler
+2026-12-14 10:04:00 ERROR GET /users returned 500
+2026-12-14 10:05:00 WARN Error rate above threshold
+2026-12-14 10:06:00 ERROR GET /users returned 500

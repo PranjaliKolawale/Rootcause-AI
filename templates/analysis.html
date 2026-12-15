@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<h1>Log analysis</h1>
+<section class="panel"><h2>Possible incident patterns</h2>
+{% for s in a.signals %}<p>{{ s.name }}: {{ s.hits }} matching events</p>{% else %}<p>No known pattern matched.</p>{% endfor %}</section>
+<section class="panel"><h2>Repeated problems</h2>
+{% for r in a.repeated %}<p><code>{{ r.count }}×</code> {{ r.message }}</p>{% else %}<p>Nothing repeats.</p>{% endfor %}</section>
+<section class="panel"><h2>Recent errors</h2><div class="table-responsive"><table class="table">
+<tr><th>Time</th><th>Level</th><th>Message and details</th></tr>
+{% for e in a.recent %}<tr><td>{{ e.time }}</td><td>{{ e.level }}</td><td>{{ e.message }}{% for d in e.details[:3] %}<br><code>{{ d }}</code>{% endfor %}</td></tr>{% endfor %}
+</table></div></section>
+{% endblock %}

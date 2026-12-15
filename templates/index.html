@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block body %}
+<h1>Find where the failure started</h1>
+<p class="lead">Upload a log, review the evidence, then investigate it with ChatGPT.</p>
+<form class="panel drop" method="post" action="/upload" enctype="multipart/form-data">
+<label for="log" class="mb-2">Log file (.log or .txt, up to 1 MB)</label>
+<input class="form-control" id="log" type="file" name="log" accept=".log,.txt" required>
+<button class="btn btn-go">Analyze log</button></form>
+<h2>Or load a sample incident</h2>
+<div class="d-flex flex-wrap gap-2">
+{% for k, l in [('database','Database connection failure'),('memory','High memory usage'),('api','API returning HTTP 500')] %}
+<form method="post" action="/sample/{{ k }}"><button class="btn btn-outline-light">{{ l }}</button></form>{% endfor %}
+</div>
+<h2 id="about">About</h2>
+<p>RootCause AI parses logs with Python and calls no AI service. You copy a prompt into ChatGPT and paste the answer back.</p>
+{% endblock %}

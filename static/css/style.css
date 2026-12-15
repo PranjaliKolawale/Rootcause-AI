@@ -1,0 +1,25 @@
+:root{--panel:#141a18;--line:#25302c;--green:#4ee6a0}
+body{background:#0d1110;color:#f2f7f4;font-family:Sora,system-ui,sans-serif}
+.side{position:fixed;inset:0 auto 0 0;width:220px;padding:28px 16px;border-right:1px solid var(--line);background:#0a0d0c}
+.brand{display:block;color:var(--green);font-weight:600;font-size:1.2rem;margin:0 12px 28px;text-decoration:none}
+nav a{display:block;padding:10px 12px;border-radius:8px;color:#a9b8b1;text-decoration:none}
+nav a:hover,nav a.on{background:var(--panel);color:#fff}
+main{margin-left:220px;padding:40px;max-width:1200px}
+h1{font-weight:600;letter-spacing:-.02em}h2{font-size:1rem;font-weight:600;margin:24px 0 12px}
+.lead,.file{color:#a9b8b1;font-size:1rem}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px;box-shadow:0 12px 30px #0006}
+.panel h2{margin-top:0}.drop{border-style:dashed;border-color:#3b5a4d}
+.btn-go{background:var(--green);color:#06120c;font-weight:600;margin-top:16px}.btn-go:hover{background:#7cf0bb;color:#06120c}
+.btn-go-2{margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.stats div{padding:18px 20px}.stats b{display:block;font-size:2rem}.stats span{color:#a9b8b1}
+.err b{color:#ff7a70}.warn b{color:#ffc857}.crit b{color:#ff4d8d}.ok b{color:var(--green)}
+.scroll{max-height:430px;overflow:auto}
+.timeline{list-style:none;padding-left:22px}
+.timeline li{position:relative;margin-bottom:14px;overflow-wrap:anywhere}
+.timeline li:before{content:"";position:absolute;left:-20px;top:6px;width:9px;height:9px;border-radius:50%;background:#ff7a70}
+.timeline li.WARNING:before{background:#ffc857}.timeline li.CRITICAL:before,.timeline li.FATAL:before{background:#ff4d8d}
+time{display:block;color:#83948c;font:.75rem 'JetBrains Mono',monospace}
+.mono{font:.8rem 'JetBrains Mono',monospace}.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+code{color:var(--green)}
+@media(max-width:760px){.side{position:static;width:auto}nav{display:flex;flex-wrap:wrap}main{margin:0;padding:20px}}

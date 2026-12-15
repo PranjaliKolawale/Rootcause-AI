@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<h1>Incident report</h1>
+{% if item.report %}
+<p class="lead">The root cause below is probable, not confirmed.</p>
+<a class="btn btn-go" href="/reports/download/md">Download Markdown</a>
+<a class="btn btn-outline-light btn-go-2" href="/reports/download/txt">Download TXT</a>
+{% for title, text in item.report.items() %}<section class="panel"><h2>{{ title }}</h2><div class="pre">{{ text }}</div></section>{% endfor %}
+{% else %}<p>No report yet. <a href="/investigation">Paste an AI response</a> to create one.</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block body %}
+<h1>Dashboard</h1>
+<div class="stats">
+{% for label, v, c in [('Log entries',a.total,''),('Errors',a.errors,'err'),('Warnings',a.warnings,'warn'),('Critical events',a.critical,'crit'),('Error rate',a.error_pct ~ '%','ok')] %}
+<div class="{{ c }}"><b>{{ v }}</b><span>{{ label }}</span></div>{% endfor %}</div>
+<div class="row g-3">
+<div class="col-lg-5"><section class="panel"><h2>Severity distribution</h2><canvas id="chart"></canvas></section></div>
+<div class="col-lg-7"><section class="panel scroll"><h2>Incident timeline</h2>
+<ol class="timeline">{% for e in a.timeline %}<li class="{{ e.level }}"><time>{{ e.time or 'line ' ~ e.line }} {{ e.level }}</time>{{ e.message }}</li>{% else %}<li>No warnings or errors found.</li>{% endfor %}</ol></section></div></div>
+<a class="btn btn-go" href="/investigation">Investigate this incident</a>
+{% endblock %}
+{% block js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>window.DIST = {{ a.distribution|tojson }};</script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
